@@ -1,9 +1,10 @@
 import { CustomError } from "../utils/createCustomError.js";
+import type { Request, Response, NextFunction } from "express";
 
 
-const errorHandler = (err , req , res , next)=>{
+const errorHandler = (err : unknown, req : Request , res: Response , next: NextFunction)=>{
     if(err instanceof CustomError){
-        return res.status(err.code).json({
+        return res.status(err.code ?? 500).json({
         success : false,
         message: err.message
     })

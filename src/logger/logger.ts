@@ -13,7 +13,7 @@ console.log(projectRoot, "project root in logger file");
 
 
 
-const log = (type, { message, error }) => {
+const log = (type : string, { message, error } : {message : string , error? : any}) => {
 
     const filePath = path.join(projectRoot, "logs", `${type}.log`);
     if (!fs.existsSync(filePath)) fs.writeFileSync(filePath, "");
@@ -32,27 +32,27 @@ const log = (type, { message, error }) => {
     return;
 }
 
-const writeLog = (filePath, type, data) => {
+const writeLog = (filePath: string, type: string, data : {message:string, error:any}) => {
     const date = new Date();
-    const text = `${type}\ndate: ${date.toDateString()} ${date.toTimeString()}\nMessage : ${data.message}\n`;
-    if (data.error) {
-        text += `name : ${error.name}\n`;
-        text += `message : ${error.message}\n`
-        text += `Stack Trace : ${error.stack}\n\n\n`
+    let text = `${type}\ndate: ${date.toDateString()} ${date.toTimeString()}\nMessage : ${data.message}\n`;
+    if (data.error instanceof Error) {
+        text += `name : ${data.error.name}\n`;
+        text += `message : ${data.error.message}\n`
+        text += `Stack Trace : ${data.error.stack}\n\n\n`
     }
     fs.writeFileSync(filePath, text)
 }
 
 
-export const errorLogger = (message, error) => {
+export const errorLogger = (message:string, error:any) => {
     return log("error", { message, error });
 }
 
 
-export const warnLogger = (message) => {
+export const warnLogger = (message:string) => {
     return log("warn", { message });
 }
 
-export const infoLogger = (message) => {
+export const infoLogger = (message:string) => {
     return log("info", { message });
 }

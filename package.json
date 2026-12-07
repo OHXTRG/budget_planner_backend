@@ -6,8 +6,10 @@
   "main": "./src/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "cross-env NODE_ENV=development nodemon ./src/server.js",
-    "prod": "cross-env NODE_ENV=production node ./src/server.js"
+    "dev": "cross-env NODE_ENV=development tsx watch  ./src/server.ts",
+    "build": "tsc",
+  "prod": "cross-env NODE_ENV=production node ./dist/server.js"
+  
   },
   "author": "",
   "license": "ISC",
@@ -19,6 +21,12 @@
     "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.19.4",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

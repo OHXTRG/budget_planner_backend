@@ -3,9 +3,9 @@ import authRotues from "./auth.routes.js"
 import authenticate from '../../middlewares/clientAuthMiddleware.js';
 
 const router = express.Router();
+import type {Request , Response} from 'express';
 
-
-router.get("/health-check", (req , res )=>{
+router.get("/health-check", (req : Request , res:Response )=>{
     console.log('in the req')
     return res.status(203).json({
         success : true

@@ -1,8 +1,8 @@
 import asyncWrapper from "../../utils/asyncWrapper.js";
 import createCustomError from "../../utils/createCustomError.js";
 import { errorLogger , infoLogger , warnLogger } from "../../logger/logger.js";
-
-export const register  = asyncWrapper((req, res , next)=>{
+import type {Request , Response , NextFunction} from 'express';
+export const register  = asyncWrapper((req : Request,  res:Response , next: NextFunction)=>{
     // register user 
 
 
