@@ -1,0 +1,55 @@
+# Save as: .github/workflows/ci.yml
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev, stage, prod]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The job `name` below is what you select as a required status check in the ruleset.
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-latest
+    env:
+      # Dummy value: only needed so `prisma generate` can read prisma.config.ts.
+      # It never connects to a database.
+      DATABASE_URL: postgresql://user:pass@localhost:5432/db
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Remove this step if the Prisma client is not generated in your project yet
+      - run: npx prisma generate
+
+      - run: npx tsc --noEmit
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read   # gitleaks lists the PR's commits through the API (use "write" to let it post comments)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # scan full history, not just the last commit
+
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Organization-owned repos also need: GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
