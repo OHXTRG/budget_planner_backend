@@ -1,8 +1,9 @@
 import express from 'express';
 import clientRoutes from './client/index.js'
+import type {Request , Response } from 'express'
+import TestRotutes from './test/index'
 
 const router = express.Router();
-import type {Request , Response } from 'express'
 
 router.get("health-check",(req : Request ,res : Response)=>{
     res.status(203).json({
@@ -19,6 +20,8 @@ router.use(adminAppRoute);
 */
 
 router.use("/client",  clientRoutes);
+
+router.use("/test",TestRotutes)
 
 
 export default router;

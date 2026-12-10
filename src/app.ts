@@ -28,7 +28,7 @@ app.use(express.static(path.join(projectRoot,"uploads")));
 
 
 //routes 
-app.use("/api",routes);
+app.use("/api/v1",routes);
 
 
 // error 
